@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1530">
+  <title>Shekinah Julien | Destiny Builders Team</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --navy: #10254a;
+      --gold: #c9a044;
+      --ink: #101725;
+      --muted: #c2c9d8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background: radial-gradient(circle at top, #34415b, #171d2b 48%, #090d15);
+      color: white;
+      font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(100%, 440px);
+      overflow: hidden;
+      border: 1px solid #c9a04466;
+      border-radius: 24px;
+      background: var(--ink);
+      box-shadow: 0 22px 70px #0009;
+    }
+
+    .cover {
+      height: 245px;
+      display: grid;
+      place-items: center;
+      padding: 10px;
+      background: white;
+    }
+
+    .brand-emblem {
+      display: block;
+      width: 100%;
+      height: 225px;
+      object-fit: contain;
+    }
+
+    .portrait-wrap {
+      position: relative;
+      height: 130px;
+    }
+
+    .portrait {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 170px;
+      height: 170px;
+      transform: translateX(-50%);
+      border: 5px solid var(--ink);
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center 20%;
+      box-shadow: 0 10px 28px #0008;
+    }
+
+    .profile {
+      padding: 18px 24px 26px;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.75rem;
+      line-height: 1.15;
+    }
+
+    .brand {
+      margin: 8px 0 0;
+      color: #e3c36f;
+      font-weight: 800;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .role {
+      margin: 5px 0 0;
+      color: var(--muted);
+    }
+
+    .intro {
+      max-width: 350px;
+      margin: 18px auto 20px;
+      color: #e0e4ec;
+    }
+
+    .actions {
+      display: grid;
+      gap: 11px;
+    }
+
+    .button {
+      display: flex;
+      min-height: 52px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      border: 1px solid #c9a04477;
+      border-radius: 12px;
+      background: #1b2333;
+      color: white;
+      font: inherit;
+      font-weight: 750;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .button.primary {
+      border: 0;
+      background: linear-gradient(135deg, #e6ca78, var(--gold));
+      color: #17140d;
+    }
+
+    .button:hover { filter: brightness(1.08); }
+
+    .button:focus-visible {
+      outline: 3px solid #e6ca78;
+      outline-offset: 3px;
+    }
+
+    .disclosure {
+      margin: 20px 0 0;
+      padding: 13px;
+      border: 1px solid #ffffff12;
+      border-radius: 10px;
+      background: #0b101a;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+
+    footer {
+      padding: 0 24px 24px;
+      color: #9da8bc;
+      font-size: .78rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="cover">
+      <img
+        class="brand-emblem"
+        src="destiny-builders-team.png"
+        alt="Destiny Builders Team"
+      >
+    </div>
+
+    <div class="portrait-wrap">
+      <img
+        class="portrait"
+        src="shekinah-julien.png"
+        alt="Shekinah Julien"
+      >
+    </div>
+
+    <section class="profile">
+      <h1>Shekinah Julien</h1>
+      <p class="brand">Destiny Builders Team</p>
+      <p class="role">Primerica</p>
+
+      <p class="intro">
+        Have questions or want to connect? Get in touch with me directly.
+      </p>
+
+      <nav class="actions" aria-label="Contact options">
+        <a
+          class="button primary"
+          href="mailto:Julienshekinah20@gmail.com?subject=Appointment%20request"
+        >
+          Email to book an appointment
+        </a>
+        <a class="button" href="tel:+17863664582">Call me</a>
+        <a class="button" href="mailto:Julienshekinah20@gmail.com">
+          Email me
+        </a>
+        <button class="button" id="saveContact" type="button">
+          Save my contact
+        </button>
+        <button class="button" id="sharePage" type="button">
+          Share this page
+        </button>
+      </nav>
+
+      <p class="disclosure">
+        Add any agency-required disclosures and approved marketing language
+        here. Confirm the final page with the appropriate compliance contact
+        before sharing.
+      </p>
+    </section>
+
+    <footer>
+      Destiny Builders Team · Primerica
+    </footer>
+  </main>
+
+  <script>
+    const contact = {
+      name: "Shekinah Julien",
+      organization: "Destiny Builders Team · Primerica",
+      phone: "+17863664582",
+      email: "Julienshekinah20@gmail.com",
+      website: window.location.href
+    };
+
+    function escapeVCard(value) {
+      return value
+        .replace(/\\/g, "\\\\")
+        .replace(/\n/g, "\\n")
+        .replace(/,/g, "\\,")
+        .replace(/;/g, "\\;");
+    }
+
+    document.getElementById("saveContact").addEventListener("click", () => {
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `FN:${escapeVCard(contact.name)}`,
+        `ORG:${escapeVCard(contact.organization)}`,
+        `TEL;TYPE=WORK,VOICE:${contact.phone}`,
+        `EMAIL:${contact.email}`,
+        `URL:${contact.website}`,
+        "END:VCARD"
+      ].join("\r\n");
+
+      const blob = new Blob([vcard], {
+        type: "text/vcard;charset=utf-8"
+      });
+
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "Shekinah-Julien.vcf";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(link.href);
+    });
+
+    document.getElementById("sharePage").addEventListener("click", async () => {
+      const shareData = {
+        title: "Shekinah Julien | Destiny Builders Team",
+        text: "Contact Shekinah Julien.",
+        url: window.location.href
+      };
+
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else {
+          await navigator.clipboard.writeText(window.location.href);
+          alert("Page link copied. Paste it into a social post or message.");
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          alert("Copy this page link to share: " + window.location.href);
+        }
+      }
+    });
+  </script>
+</body>
+</html>
